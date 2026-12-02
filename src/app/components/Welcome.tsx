@@ -1,11 +1,18 @@
 import { useNavigate } from 'react-router';
+import { useRef } from 'react';
 import welcomeImg from 'figma:asset/f6c240a6ae1c2bcc591c1638da9e9ebb82ddcccc.png';
 import { speak } from '../utils/speech';
 
 export function Welcome() {
   const navigate = useNavigate();
+  const hasEntered = useRef(false);
 
   const handleEnter = () => {
+    if (hasEntered.current) {
+      return;
+    }
+
+    hasEntered.current = true;
     speak('Bem-vindo ao Viver é Lembrar! Vamos começar configurando o aplicativo para você.');
     setTimeout(() => {
       navigate('/setup');

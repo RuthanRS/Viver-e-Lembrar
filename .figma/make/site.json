@@ -1,0 +1,15 @@
+{
+  "title": "Viver é Lembrar",
+  "description": "Designed for individuals with Alzheimer's, this app offers memory aids, daily reminders, and engaging activities to enhance cognitive function and support caregivers.",
+  "language": "pt",
+  "robots": {
+    "index": false
+  },
+  "analytics": {
+    "googleAnalyticsId": "G-L0KVRTBH6Q"
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

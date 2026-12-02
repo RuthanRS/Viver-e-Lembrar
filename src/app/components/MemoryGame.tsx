@@ -98,12 +98,6 @@ export function MemoryGame() {
 
   useEffect(() => {
     initializeGame(selectedCategory);
-  }, []);
-  
-  useEffect(() => {
-    if (selectedCategory) {
-      initializeGame(selectedCategory);
-    }
   }, [selectedCategory]);
 
   useEffect(() => {

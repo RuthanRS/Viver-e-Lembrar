@@ -1,7 +1,13 @@
 import { useNavigate } from 'react-router';
 import { ArrowLeft, User, Volume2, Check, VolumeX } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import { getVoiceSettings, saveVoiceSettings, speak, type VoiceSettings } from '../utils/speech';
+import {
+  getVoiceSettings,
+  saveVoiceSettings,
+  speak,
+  speakWithSettings,
+  type VoiceSettings
+} from '../utils/speech';
 
 export function Settings() {
   const navigate = useNavigate();
@@ -25,7 +31,7 @@ export function Settings() {
     const message = settings.userName 
       ? `Configurações salvas, ${settings.userName}!`
       : 'Configurações salvas!';
-    speak(message);
+    speakWithSettings(message, settings.voiceType, settings.ttsEnabled);
     
     setTimeout(() => setSaved(false), 2000);
   };
@@ -38,7 +44,7 @@ export function Settings() {
     const message = settings.userName
       ? `Olá ${settings.userName}, esta é a voz ${settings.voiceType === 'female' ? 'feminina' : 'masculina'} que será usada no aplicativo.`
       : `Esta é a voz ${settings.voiceType === 'female' ? 'feminina' : 'masculina'} que será usada no aplicativo.`;
-    speak(message);
+    speakWithSettings(message, settings.voiceType, settings.ttsEnabled);
   };
 
   const handleTtsToggle = () => {

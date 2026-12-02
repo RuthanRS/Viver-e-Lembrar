@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { User, Volume2, Check, ArrowRight } from 'lucide-react';
 import { saveVoiceSettings, speak, speakWithSettings, type VoiceSettings } from '../utils/speech';
 
@@ -11,11 +11,6 @@ export function Setup() {
     voiceType: 'female',
     ttsEnabled: true
   });
-
-  useEffect(() => {
-    // Play welcome message
-    speak('Bem-vindo ao Viver é Lembrar! Vamos configurar o aplicativo para você.');
-  }, []);
 
   const handleNext = () => {
     if (step === 1) {
